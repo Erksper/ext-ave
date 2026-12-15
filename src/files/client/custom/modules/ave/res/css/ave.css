@@ -833,6 +833,34 @@
 }
 .ave-precio-card.highlight .ave-precio-card-value { color: white; }
 
+
+/* Distribución del rango de precio sugerido y la pirámide en la pestaña 8 */
+.ave-precio-sugerido-layout {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 12px;
+}
+.ave-precio-sugerido-texto {
+    flex: 0 0 66.666%;
+    max-width: 66.666%;
+    text-align: center;
+    min-width: 0;
+}
+.ave-precio-sugerido-imagen {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ave-precio-sugerido-imagen img {
+    display: block;
+    width: 145px;
+    max-width: 100%;
+    height: auto;
+}
+
 /* ============================================================
    Responsive
    ============================================================ */
@@ -841,6 +869,10 @@
 }
 
 @media (max-width: 768px) {
+    .ave-precio-sugerido-layout { flex-direction: column; }
+    .ave-precio-sugerido-texto,
+    .ave-precio-sugerido-imagen { flex: 0 0 100%; max-width: 100%; width: 100%; }
+    .ave-precio-sugerido-imagen img { width: 130px; }
     .ave-container       { padding: 14px; }
     .ave-filtros-grid    { grid-template-columns: 1fr; }
     .ave-meta-row        { flex-direction: column; align-items: flex-start; }

@@ -431,17 +431,24 @@
                         <div class="row" style="margin-top: 20px;">
                             <div class="col-md-12">
                                 <div class="ave-precio-card highlight">
-                                    <div class="ave-precio-card-label">RANGO DE PRECIO SUGERIDO</div>
-                                    <div class="ave-precio-card-value" style="font-size: 28px;">
-                                        <span id="rangoPrecioMinDisplay">$ 0.00</span> - <span id="rangoPrecioMaxDisplay">$ 0.00</span>
-                                    </div>
-                                    <div class="row" style="margin-top: 15px;">
-                                        <div class="col-md-4 col-md-offset-4">
-                                            <div class="ave-form-group">
-                                                <label class="ave-form-label">Ajuste de Precio (%)</label>
-                                                <input type="number" id="ajustePrecio" class="ave-form-control" step="1" min="0" max="40" value="0">
-                                                <small style="color: #666;">Valor negativo = descuento, positivo = incremento</small>
+                                    <div style="display: table; table-layout: fixed; width: 100%;">
+                                        <div style="display: table-cell; width: 66.666%; vertical-align: middle; text-align: center; padding: 0 8px; box-sizing: border-box;">
+                                            <div class="ave-precio-card-label">RANGO DE PRECIO SUGERIDO</div>
+                                            <div class="ave-precio-card-value" style="font-size: 28px;">
+                                                <span id="rangoPrecioMinDisplay">$ 0.00</span> - <span id="rangoPrecioMaxDisplay">$ 0.00</span>
                                             </div>
+                                            <div class="row" style="margin-top: 15px;">
+                                                <div class="col-md-6 col-md-offset-3">
+                                                    <div class="ave-form-group">
+                                                        <label class="ave-form-label">Ajuste de Precio (%)</label>
+                                                        <input type="number" id="ajustePrecio" class="ave-form-control" step="1" min="0" max="40" value="0">
+                                                        <small style="color: #666;">Valor negativo = descuento, positivo = incremento</small>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div style="display: table-cell; width: 33.333%; vertical-align: middle; text-align: center; padding: 0 8px; box-sizing: border-box;">
+                                            <img src="client/custom/modules/ave/res/img/ave-piramide.png" alt="Pirámide de factores" style="display: inline-block; width: 145px; max-width: 100%; height: auto;">
                                         </div>
                                     </div>
                                 </div>
