@@ -493,6 +493,17 @@ class AvePrincipal extends RecordService
         exit;
     }
 
+    private function getPiramideDataUri(): string
+    {
+        $rootDir = dirname(__DIR__, 5);
+        $imagePath = $rootDir . '/client/custom/modules/ave/res/img/ave-piramide.png';
+        if (!is_file($imagePath) || !is_readable($imagePath)) {
+            return '';
+        }
+        $content = file_get_contents($imagePath);
+        return $content === false ? '' : 'data:image/png;base64,' . base64_encode($content);
+    }
+
     private function buildPdfHtml($ave, $inmueble, $referencias, $analisis, $factoresAplicados, $decisiones, $canales, $planes, $totalImpactoFactores, $precioConFactores, $rangoMin, $rangoMax, $pesoOfertas, $pesoVentas, $ajustePrecio, $teamLogoUrl): string
     {
         $refPromocion = array_filter($referencias, fn($r) => ($r['tipo'] ?? '') === 'promocion');
@@ -794,7 +805,11 @@ class AvePrincipal extends RecordService
         $html .= '<tr><td>Promedio de salida al mercado</td><td>' . $fmtUSDD($ave['valorPromedio'] ?? 0) . '</td><td>' . $fmtUSD($ave['precioOriginal'] ?? 0) . '</td></tr>';
         $html .= '</table>';
 
-        $html .= '<div class="precio-box">';
+        // Un único contenedor beige envuelve texto e imagen para que ambos
+        // queden dentro del mismo cuadro también al renderizar con Dompdf.
+        $html .= '<div class="precio-box" style="margin-top:10px; padding:16px;">';
+        $html .= '<table style="width:100%; table-layout:fixed; border-collapse:collapse; margin:0; background:transparent;"><tr>';
+        $html .= '<td style="width:66.666%; vertical-align:middle; text-align:center; color:#fff; border:0; padding:8px;">';
         $html .= '<strong>Rango de Precio: ' . $fmtUSD($rangoMin) . ' — ' . $fmtUSD($rangoMax) . '</strong>';
         $html .= '<br>Precio Sugerido: ' . $fmtUSD($ave['precioOriginal'] ?? 0) . ' (Ajuste: ' . $ajustePrecio . '%)';
         $html .= '<br>Ponderación: ' . $pesoOfertas . '% Ofertas / ' . $pesoVentas . '% Ventas';
@@ -802,6 +817,9 @@ class AvePrincipal extends RecordService
             $s = $totalImpactoFactores >= 0 ? '+' : '';
             $html .= '<br>Ajuste por factores: ' . $s . $totalImpactoFactores . '% → Precio con factores: ' . $fmtUSD($precioConFactores);
         }
+        $html .= '</td>';
+        $html .= '<td style="width:33.333%; vertical-align:middle; text-align:center; border:0; padding:8px;"><img src="' . $this->getPiramideDataUri() . '" style="width:145px; max-width:100%; height:auto; display:inline-block;" alt="Pirámide de factores"></td>';
+        $html .= '</tr></table>';
         $html .= '</div>';
         $html .= '</div>';
 

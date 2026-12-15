@@ -420,7 +420,8 @@ define('ave:views/ave-principal/modules/preview', [], function () {
         html += '</table>';
 
         // Rango de Precio Sugerido
-        html += '<div style="background: #B8A279; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-top: 15px;">';
+        html += '<div style="background: #B8A279; color: white; padding: 15px; border-radius: 8px; margin-top: 15px; display: table; table-layout: fixed; width: 100%; box-sizing: border-box;">';
+        html += '<div style="display: table-cell; width: 66.666%; text-align: center; vertical-align: middle;">';
         html += '<div class="ave-precio-card-label" style="color: rgba(255,255,255,0.9); font-size: 12px; text-transform: uppercase;">RANGO DE PRECIO SUGERIDO</div>';
         html += '<div style="font-size: 28px; font-weight: 700; margin: 5px 0;">';
         html += '$ ' + formatPrice(rangoMin) + ' - $ ' + formatPrice(rangoMax);
@@ -433,6 +434,8 @@ define('ave:views/ave-principal/modules/preview', [], function () {
             html += '<br>Ajuste por factores: ' + signoFactor + totalImpactoFactores + '% → Precio con factores: $ ' + formatPrice(precioConFactores);
         }
         html += '</div>';
+        html += '</div>';
+        html += '<div style="display: table-cell; width: 33.333%; vertical-align: middle; text-align: center;"><img src="client/custom/modules/ave/res/img/ave-piramide.png" alt="Pirámide de factores" style="width: 145px; max-width: 100%; height: auto; display: inline-block;"></div>'; 
         html += '</div>';
         html += '</div>';
 
